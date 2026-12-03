@@ -5,36 +5,106 @@
   box-sizing: border-box;
 }
 
+:root {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #1e293b;
+  background: #f4f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
 body {
   margin: 0;
+  min-width: 320px;
   min-height: 100vh;
-  font-family: 'Segoe UI', Arial, sans-serif;
-  background: linear-gradient(135deg, #eef2ff, #f8fafc, #e0f2fe);
+  background: #f4f7fb;
   color: #1e293b;
 }
 
-/* ===== CARTÃO PRINCIPAL ===== */
+/* ===== DASHBOARD ===== */
 
-.container {
-  width: calc(100% - 32px);
-  max-width: 720px;
-  margin: 60px auto;
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* ===== MENU LATERAL ===== */
+
+.sidebar {
+  width: 250px;
+  min-height: 100vh;
+  background: #172554;
+  color: #fff;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.sidebar h2 {
+  color: #fff;
+  font-size: 23px;
+  margin: 0 0 40px;
+  font-weight: 800;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar nav button {
+  width: 100%;
+  text-align: left;
+  padding: 14px;
+  background: transparent;
+  color: #cbd5e1;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.sidebar nav button:hover {
+  background: #2563eb;
+  color: white;
+  transform: translateX(3px);
+  box-shadow: none;
+}
+
+.sidebar > button {
+  margin-top: auto;
+  background: #dc2626;
+}
+
+/* ===== CONTEÚDO PRINCIPAL ===== */
+
+.conteudo-principal {
+  flex: 1;
+  min-width: 0;
+  padding: 30px;
+  background: #f4f7fb;
+}
+
+.conteudo-principal .container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 10px auto;
   padding: 35px;
-  background: rgba(255, 255, 255, 0.95);
-  border: 1px solid #e2e8f0;
-  border-radius: 22px;
-  box-shadow: 0 15px 45px rgba(30, 64, 175, 0.10);
-  font-family: inherit;
-  text-align: center;
+  background: #fff;
+  border: 1px solid #e8edf5;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+  text-align: left;
 }
 
 /* ===== TÍTULOS ===== */
 
 h1 {
-  color: #2563eb;
-  font-size: 38px;
+  color: #1d4ed8;
+  font-size: 34px;
   font-weight: 800;
-  margin-bottom: 8px;
+  margin: 0 0 10px;
   letter-spacing: -1px;
 }
 
@@ -43,7 +113,11 @@ h2 {
   margin-top: 30px;
 }
 
-/* ===== FORMULÁRIO ===== */
+.conteudo-principal h1 {
+  font-size: 32px;
+}
+
+/* ===== FORMULÁRIOS ===== */
 
 .formulario {
   display: flex;
@@ -53,13 +127,15 @@ h2 {
 
 input,
 select {
+  width: 100%;
   padding: 13px 15px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #dbe3ef;
   border-radius: 10px;
   font-size: 15px;
   background: #fff;
+  color: #1e293b;
   outline: none;
-  transition: 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 input:focus,
@@ -74,14 +150,14 @@ select:focus {
 }
 
 .formulario select {
-  max-width: 125px;
+  max-width: 145px;
 }
 
 /* ===== BOTÕES ===== */
 
 button {
   padding: 12px 18px;
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  background: #2563eb;
   color: white;
   border: none;
   border-radius: 10px;
@@ -92,12 +168,13 @@ button {
 }
 
 button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 5px 14px rgba(37, 99, 235, 0.22);
+  background: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(37, 99, 235, 0.18);
 }
 
 button:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
 /* ===== LISTA DE TAREFAS ===== */
@@ -113,17 +190,17 @@ button:active {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
   margin-bottom: 13px;
-  padding: 16px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  padding: 17px;
+  background: #fff;
+  border: 1px solid #e8edf5;
   border-radius: 13px;
   transition: all 0.2s ease;
 }
 
 .lista li:hover {
-  background: #f1f5f9;
+  background: #f8fbff;
   border-color: #bfdbfe;
   transform: translateY(-2px);
 }
@@ -145,7 +222,7 @@ button:active {
   color: #94a3b8;
 }
 
-/* ===== BOTÃO EXCLUIR ===== */
+/* ===== EXCLUIR ===== */
 
 .lista .excluir {
   background: #dc2626;
@@ -160,17 +237,23 @@ button:active {
 .estatisticas {
   display: flex;
   justify-content: center;
-  gap: 14px;
+  gap: 15px;
   margin: 25px 0;
 }
 
 .card-estatistica {
   flex: 1;
-  padding: 20px 10px;
-  background: linear-gradient(145deg, #eff6ff, #f8fafc);
-  border: 1px solid #dbeafe;
+  padding: 22px 12px;
+  background: #f8faff;
+  border: 1px solid #e1eafa;
   border-radius: 15px;
   text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-estatistica:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.08);
 }
 
 .card-estatistica h3 {
@@ -186,11 +269,11 @@ button:active {
   font-size: 14px;
 }
 
-/* ===== BARRA DE PROGRESSO ===== */
+/* ===== PROGRESSO ===== */
 
 .progresso-container {
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  background: #f8faff;
+  border: 1px solid #e1eafa;
   padding: 22px;
   border-radius: 16px;
   margin: 22px 0;
@@ -211,7 +294,7 @@ button:active {
 
 .barra-progresso {
   width: 100%;
-  height: 14px;
+  height: 13px;
   background: #dbe3ef;
   border-radius: 20px;
   overflow: hidden;
@@ -271,148 +354,19 @@ button:active {
 
 .filtros {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
   gap: 8px;
   margin: 22px 0;
 }
 
+/* ===== PERFIL ===== */
+
+
+
 /* ===== RESPONSIVIDADE ===== */
 
-@media (max-width: 600px) {
-
-  .container {
-    width: calc(100% - 20px);
-    margin: 20px auto;
-    padding: 22px 15px;
-    border-radius: 17px;
-  }
-
-  h1 {
-    font-size: 29px;
-  }
-
-  .formulario {
-    flex-wrap: wrap;
-  }
-
-  .formulario input {
-    width: 100%;
-    flex-basis: 100%;
-  }
-
-  .formulario select {
-    flex: 1;
-    max-width: none;
-  }
-
-  .estatisticas {
-    gap: 7px;
-  }
-
-  .card-estatistica {
-    padding: 15px 5px;
-  }
-
-  .card-estatistica h3 {
-    font-size: 24px;
-  }
-
-  .lista li {
-    gap: 9px;
-  }
-
-  .lista li button {
-    padding: 9px 10px;
-  }
-
-  .progresso-container {
-    padding: 16px;
-  }
-}
-
-
-/* ===== DASHBOARD PROFISSIONAL ===== */
-
-.dashboard-layout {
-  display: flex;
-  min-height: 100vh;
-  width: 100%;
-}
-
-/* MENU LATERAL */
-
-.sidebar {
-  width: 250px;
-  min-height: 100vh;
-  background: #172554;
-  color: white;
-  padding: 30px 20px;
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-}
-
-.sidebar h2 {
-  color: white;
-  font-size: 23px;
-  margin: 0 0 40px;
-}
-
-.sidebar nav {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.sidebar nav button {
-  width: 100%;
-  text-align: left;
-  padding: 14px;
-  background: transparent;
-  color: #cbd5e1;
-  border-radius: 10px;
-}
-
-.sidebar nav button:hover {
-  background: #2563eb;
-  color: white;
-}
-
-.sidebar > button {
-  margin-top: auto;
-  background: #dc2626;
-}
-
-/* CONTEÚDO PRINCIPAL */
-
-.conteudo-principal {
-  flex: 1;
-  min-width: 0;
-  padding: 25px;
-  background: #f1f5f9;
-}
-
-/* CARTÃO DO DASHBOARD */
-
-.conteudo-principal .container {
-  width: 100%;
-  max-width: 1100px;
-  margin: 20px auto;
-  text-align: left;
-  padding: 35px;
-}
-
-/* TÍTULO DO DASHBOARD */
-
-.conteudo-principal h1 {
-  font-size: 32px;
-}
-
-/* RESPONSIVIDADE */
-
 @media (max-width: 768px) {
-
   .dashboard-layout {
     flex-direction: column;
   }
@@ -447,7 +401,59 @@ button:active {
   }
 
   .conteudo-principal .container {
-    padding: 20px 15px;
+    padding: 22px 16px;
     margin: 10px auto;
+  }
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 28px;
+  }
+
+  .conteudo-principal h1 {
+    font-size: 27px;
+  }
+
+  .formulario {
+    flex-wrap: wrap;
+  }
+
+  .formulario input {
+    width: 100%;
+    flex-basis: 100%;
+  }
+
+  .formulario select {
+    flex: 1;
+    max-width: none;
+  }
+
+  .estatisticas {
+    gap: 7px;
+  }
+
+  .card-estatistica {
+    padding: 15px 5px;
+  }
+
+  .card-estatistica h3 {
+    font-size: 23px;
+  }
+
+  .lista li {
+    gap: 9px;
+  }
+
+  .lista li button {
+    padding: 9px 10px;
+  }
+
+  .progresso-container {
+    padding: 16px;
+  }
+
+  .perfil-card {
+    padding: 20px 15px;
   }
 }

@@ -7,8 +7,8 @@ import {
   createUserWithEmailAndPassword,
   signOut,
   onAuthStateChanged,
-  sendPasswordResetEmail
-} from 'firebase/auth'
+  sendPasswordResetEmail,
+  } from 'firebase/auth'
 
 import {
   collection,
@@ -23,6 +23,10 @@ import './App.css'
 
 function App() {
   // ESTADOS
+
+
+
+
   const [usuario, setUsuario] = useState(null)
   const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')
@@ -126,7 +130,6 @@ function App() {
       alert('Não foi possível sair da conta.')
     }
   }
-
   // REFERÊNCIA DAS TAREFAS
   const tarefasRef = usuario
     ? collection(db, 'usuarios', usuario.uid, 'tarefas')
@@ -171,6 +174,8 @@ function App() {
       alert('Digite uma tarefa!')
       return
     }
+
+    if (!tarefasRef) return
 
     try {
       await addDoc(tarefasRef, {
@@ -388,6 +393,7 @@ function App() {
           >
             ✅ Concluídas
           </button>
+
         </nav>
 
         <button onClick={sair}>
@@ -404,6 +410,8 @@ function App() {
           <h1>
             {pagina === 'dashboard'
               ? '📊 Dashboard'
+              : pagina === 'perfil'
+              ? '👤 Meu Perfil'
               : filtro === 'pendentes'
               ? '⏳ Tarefas pendentes'
               : filtro === 'concluidas'
@@ -411,7 +419,10 @@ function App() {
               : '📋 Minhas tarefas'}
           </h1>
 
-          <p>Bem-vindo, {usuario.email}</p>
+          <p>Bem-vindo, {usuario.displayName || usuario.email}</p>
+
+{/* MEU PERFIL */}
+
 
           {/* DASHBOARD */}
           {pagina === 'dashboard' && (
