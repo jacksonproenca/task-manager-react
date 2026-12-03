@@ -70,9 +70,16 @@ function App() {
       setEmail('')
       setSenha('')
     } catch (erro) {
-      console.error(erro)
-      alert('Erro: ' + erro.message)
-    }
+  if (
+    erro.code === "auth/invalid-credential" ||
+    erro.code === "auth/wrong-password" ||
+    erro.code === "auth/user-not-found"
+  ) {
+    alert("E-mail ou senha incorretos. Verifique seus dados e tente novamente.")
+  } else {
+    alert("Não foi possível entrar. Tente novamente.")
+  }
+}
   }
 
   // SAIR
