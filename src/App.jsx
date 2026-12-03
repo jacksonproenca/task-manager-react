@@ -3,10 +3,11 @@ import { useState, useEffect } from 'react'
 import { auth, db } from './firebase'
 
 import {
-  createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signOut,
   onAuthStateChanged,
-  signOut
+  sendPasswordResetEmail
 } from 'firebase/auth'
 
 import {
@@ -70,23 +71,60 @@ function App() {
       setEmail('')
       setSenha('')
     } catch (erro) {
-  if (
-    erro.code === "auth/invalid-credential" ||
-    erro.code === "auth/wrong-password" ||
-    erro.code === "auth/user-not-found"
-  ) {
-    alert("E-mail ou senha incorretos. Verifique seus dados e tente novamente.")
-  } else {
-    alert("Não foi possível entrar. Tente novamente.")
+      console.error('Erro na autenticação:', erro)
+
+      if (
+        erro.code === 'auth/invalid-credential' ||
+        erro.code === 'auth/wrong-password' ||
+        erro.code === 'auth/user-not-found'
+      ) {
+        alert('E-mail ou senha incorretos. Verifique seus dados e tente novamente.')
+      } else if (erro.code === 'auth/email-already-in-use') {
+        alert('Este e-mail já possui uma conta. Faça login.')
+      } else if (erro.code === 'auth/weak-password') {
+        alert('A senha precisa ter pelo menos 6 caracteres.')
+      } else if (erro.code === 'auth/invalid-email') {
+        alert('Digite um endereço de e-mail válido.')
+      } else if (erro.code === 'auth/too-many-requests') {
+        alert('Muitas tentativas. Aguarde um pouco e tente novamente.')
+      } else {
+        alert('Não foi possível realizar a operação. Tente novamente.')
+      }
+    }
   }
-}
+
+  // RECUPERAR SENHA
+  async function recuperarSenha() {
+    if (!email.trim()) {
+      alert('Digite seu e-mail para recuperar a senha.')
+      return
+    }
+
+    try {
+      await sendPasswordResetEmail(auth, email.trim())
+      alert('Se houver uma conta cadastrada com esse e-mail, você receberá um link de recuperação.')
+    } catch (erro) {
+      console.error('Erro ao recuperar senha:', erro)
+
+      if (erro.code === 'auth/invalid-email') {
+        alert('Digite um e-mail válido.')
+      } else {
+        alert('Não foi possível enviar o e-mail. Verifique o endereço e tente novamente.')
+      }
+    }
   }
 
   // SAIR
   async function sair() {
-    await signOut(auth)
-    setTarefas([])
-    setPagina('dashboard')
+    try {
+      await signOut(auth)
+      setTarefas([])
+      setPagina('dashboard')
+      setFiltro('todas')
+    } catch (erro) {
+      console.error(erro)
+      alert('Não foi possível sair da conta.')
+    }
   }
 
   // REFERÊNCIA DAS TAREFAS
@@ -259,6 +297,12 @@ function App() {
             {modoCadastro ? 'Cadastrar' : 'Entrar'}
           </button>
         </div>
+
+        {!modoCadastro && (
+          <button onClick={recuperarSenha}>
+            Esqueci minha senha
+          </button>
+        )}
 
         <p>
           {modoCadastro
