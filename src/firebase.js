@@ -13,7 +13,11 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 }
 
-const app = initializeApp(firebaseConfig)
+// Sem as variáveis (ex.: esquecidas no painel da Vercel), o Firebase quebraria
+// a página inteira. Nesse caso o App mostra uma tela explicando o problema.
+export const firebaseConfigurado = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId)
 
-export const auth = getAuth(app)
-export const db = getFirestore(app)
+const app = firebaseConfigurado ? initializeApp(firebaseConfig) : null
+
+export const auth = app ? getAuth(app) : null
+export const db = app ? getFirestore(app) : null

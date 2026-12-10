@@ -1280,3 +1280,39 @@ select {
     padding: 64px 20px 32px;
   }
 }
+
+/* ===== ERRO DE CONFIGURAÇÃO ===== */
+
+.tela-erro {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.tela-erro .card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 520px;
+  padding: 32px;
+}
+
+.tela-erro-titulo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cor-perigo);
+}
+
+.tela-erro h1 {
+  font-size: 22px;
+}
+
+.tela-erro code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--cor-hover);
+  color: var(--cor-texto);
+  font-size: 13px;
+}

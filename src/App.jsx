@@ -1,6 +1,8 @@
 import AreaLogada from './components/AreaLogada'
+import ErroConfiguracao from './components/ErroConfiguracao'
 import Login from './components/Login'
 import { Logo } from './components/Marca'
+import { firebaseConfigurado } from './firebase'
 import { useAuth } from './hooks/useAuth'
 import { useTema } from './hooks/useTema'
 import './App.css'
@@ -8,6 +10,8 @@ import './App.css'
 function App() {
   const { usuario, carregando } = useAuth()
   const { tema, alternarTema } = useTema()
+
+  if (!firebaseConfigurado) return <ErroConfiguracao />
 
   if (carregando) {
     return (
