@@ -1,0 +1,22 @@
+rules_version = '2';
+
+// Cada usuário só pode ler e escrever as próprias tarefas,
+// e os dados precisam ter o formato esperado pela aplicação.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /usuarios/{uid}/tarefas/{tarefaId} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && tarefaValida(request.resource.data);
+    }
+
+    function tarefaValida(tarefa) {
+      return tarefa.texto is string
+        && tarefa.texto.size() > 0
+        && tarefa.texto.size() <= 200
+        && tarefa.concluida is bool
+        && (!('prioridade' in tarefa) || tarefa.prioridade in ['alta', 'media', 'baixa']);
+    }
+  }
+}

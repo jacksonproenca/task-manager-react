@@ -1,10 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>task-manager</title>
+    <meta name="theme-color" content="#4f46e5" />
+    <title>GerenciadorTarefa | Organize suas tarefas</title>
+    <meta name="description" content="GerenciadorTarefa: crie, priorize e acompanhe suas tarefas com React e Firebase." />
+    <script>
+      // Aplica o tema salvo antes de o React carregar, evitando um "flash" de tema claro
+      try {
+        var tema = localStorage.getItem('gerenciadortarefa:tema')
+        if (tema !== 'claro' && tema !== 'escuro') {
+          tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro'
+        }
+        document.documentElement.dataset.tema = tema
+      } catch (erro) {
+        // Sem acesso ao armazenamento: o React aplica o tema ao iniciar
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
