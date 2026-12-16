@@ -10,8 +10,11 @@ O objetivo do projeto é facilitar a organização das atividades diárias por m
 
 **Acesse a aplicação:** [GerenciadorTarefa](https://task-manager-react-ruddy.vercel.app)
 
-<!-- Dica: adicione aqui um print ou GIF da aplicação, por exemplo:
-![Tela do GerenciadorTarefa](docs/screenshot.png) -->
+![Visão geral com estatísticas, progresso e próximas tarefas](docs/visao-geral.png)
+
+<img src="docs/celular.png" alt="Visão geral no celular" width="260">
+
+<sub>Telas com dados de exemplo.</sub>
 
 ## ✨ Funcionalidades
 
